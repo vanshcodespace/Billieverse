@@ -177,7 +177,7 @@ export default function OpeningScene({ config, onStartMusic, onEnter }) {
         </motion.div>
 
         {/* Typewriter lines */}
-        <div className="min-h-[175px] sm:min-h-[195px] space-y-4">
+        <div className="min-h-[150px] sm:min-h-[195px] space-y-3 sm:space-y-4">
           {completedLines.map((line, i) => (
             <motion.p
               key={i}
@@ -185,8 +185,8 @@ export default function OpeningScene({ config, onStartMusic, onEnter }) {
               animate={{ opacity: 1 }}
               className={
                 i === lines.length - 1
-                  ? 'font-serif text-3xl sm:text-5xl font-semibold tracking-wide text-[#FFF0E5] text-glow-red pt-2'
-                  : 'font-serif text-xl sm:text-3xl italic text-[#FFF0E5]/90 leading-relaxed'
+                  ? 'font-serif text-[26px] sm:text-5xl font-semibold tracking-wide text-[#FFF0E5] text-glow-red pt-1 sm:pt-2'
+                  : 'font-serif text-lg sm:text-3xl italic text-[#FFF0E5]/90 leading-relaxed'
               }
             >
               {line}
@@ -197,8 +197,8 @@ export default function OpeningScene({ config, onStartMusic, onEnter }) {
             <p
               className={
                 lineIndex === lines.length - 1
-                  ? 'font-serif text-3xl sm:text-5xl font-semibold tracking-wide text-[#FFF0E5] text-glow-red pt-2'
-                  : 'font-serif text-xl sm:text-3xl italic text-[#FFF0E5]/90 leading-relaxed'
+                  ? 'font-serif text-[26px] sm:text-5xl font-semibold tracking-wide text-[#FFF0E5] text-glow-red pt-1 sm:pt-2'
+                  : 'font-serif text-lg sm:text-3xl italic text-[#FFF0E5]/90 leading-relaxed'
               }
             >
               {lines[lineIndex].slice(0, charCount)}

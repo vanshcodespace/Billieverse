@@ -6,7 +6,7 @@ import { soundEngine } from '../utils/soundEngine';
 
 function BalloonSVG({ color, accent, textDark, index }) {
   return (
-    <svg viewBox="0 0 110 155" className="w-24 sm:w-28 h-auto drop-shadow-[0_14px_22px_rgba(0,0,0,0.5)]">
+    <svg viewBox="0 0 110 155" className="w-20 sm:w-28 h-auto drop-shadow-[0_14px_22px_rgba(0,0,0,0.5)]">
       <defs>
         <radialGradient id={`balGrad-${index}`} cx="35%" cy="30%" r="65%">
           <stop offset="0%" stopColor="#FFF0E5" stopOpacity="0.45" />
@@ -133,7 +133,7 @@ export default function BalloonPopScene({ config, onNext }) {
         </div>
 
         {/* 7 Floating Balloons */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-7">
+        <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-7">
           {items.map((balloon, idx) => {
             const isPopped = poppedIds.includes(balloon.id);
             const isSelected = activeBalloon?.id === balloon.id;
@@ -170,7 +170,7 @@ export default function BalloonPopScene({ config, onNext }) {
                     initial={{ scale: 1.35, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     onClick={() => setActiveBalloon(balloon)}
-                    className={`flex h-28 w-24 sm:h-32 sm:w-28 flex-col items-center justify-center rounded-2xl border p-2 text-center transition cursor-pointer ${
+                    className={`flex h-24 w-20 sm:h-32 sm:w-28 flex-col items-center justify-center rounded-2xl border p-2 text-center transition cursor-pointer ${
                       isSelected
                         ? 'border-[#C21836] bg-[#8B0000]/45 shadow-[0_0_24px_rgba(194,24,54,0.45)]'
                         : 'border-[#D98A9B]/25 bg-[#1B0810]/70 hover:border-[#C21836]/60'

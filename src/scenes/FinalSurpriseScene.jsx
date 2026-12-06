@@ -135,7 +135,7 @@ export default function FinalSurpriseScene({ config, onReplay }) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.9 }}
-          className="font-serif text-3xl sm:text-5xl md:text-6xl font-semibold tracking-wide text-[#FFF0E5] text-glow-red leading-tight"
+          className="font-serif text-2xl sm:text-5xl md:text-6xl font-semibold tracking-wide text-[#FFF0E5] text-glow-red leading-tight"
         >
           {headline}
         </motion.h1>
@@ -144,7 +144,7 @@ export default function FinalSurpriseScene({ config, onReplay }) {
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1.0, duration: 0.8 }}
-          className="mt-6 font-serif text-4xl sm:text-6xl font-bold text-[#FFF0E5] text-glow-cream"
+          className="mt-5 sm:mt-6 font-serif text-3xl sm:text-6xl font-bold text-[#FFF0E5] text-glow-cream"
         >
           {subheadline}
         </motion.p>

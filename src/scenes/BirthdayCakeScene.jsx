@@ -119,7 +119,7 @@ export default function BirthdayCakeScene({ config, onNext }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="font-serif text-3xl sm:text-5xl font-semibold text-[#FFF0E5] text-glow-red"
+          className="font-serif text-[26px] sm:text-5xl font-semibold text-[#FFF0E5] text-glow-red"
         >
           {heading}
         </motion.h2>
@@ -128,7 +128,7 @@ export default function BirthdayCakeScene({ config, onNext }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="mt-2.5 max-w-xl text-sm sm:text-base text-[#D98A9B]"
+          className="mt-2 max-w-xl text-xs sm:text-base text-[#D98A9B]"
         >
           {subtext}
         </motion.p>
@@ -138,7 +138,7 @@ export default function BirthdayCakeScene({ config, onNext }) {
           initial={{ opacity: 0, y: 40, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="relative my-5 w-full max-w-[390px]"
+          className="relative my-3 sm:my-5 w-full max-w-[300px] sm:max-w-[390px]"
         >
           {/* Ambient candlelight glow */}
           <motion.div

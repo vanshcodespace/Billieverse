@@ -30,6 +30,11 @@ export default function PahadiSoulScene({ config, onNext }) {
       { x: 444, y: 403, w: 5, h: 5, delay: 0.2 },
       { x: 486, y: 418, w: 6, h: 6, delay: 0.9 },
       { x: 518, y: 412, w: 5, h: 5, delay: 0.3 },
+      { x: 644, y: 408, w: 6, h: 6, delay: 0.8 },
+      { x: 655, y: 409, w: 5, h: 5, delay: 0.2 },
+      { x: 696, y: 402, w: 6, h: 6, delay: 1.0 },
+      { x: 744, y: 410, w: 6, h: 5, delay: 0.4 },
+      { x: 786, y: 404, w: 6, h: 6, delay: 1.2 },
       { x: 874, y: 414, w: 6, h: 5, delay: 0.6 },
       { x: 896, y: 406, w: 6, h: 6, delay: 1.3 },
       { x: 924, y: 416, w: 5, h: 5, delay: 0.5 },
@@ -115,7 +120,7 @@ export default function PahadiSoulScene({ config, onNext }) {
       />
 
       {/* Cinematic Himalayan Landscape SVG */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[62vh] min-h-[340px]">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[46vh] min-h-[260px] sm:h-[62vh] sm:min-h-[340px]">
         <svg
           viewBox="0 0 1440 520"
           preserveAspectRatio="xMidYMax slice"
@@ -170,6 +175,16 @@ export default function PahadiSoulScene({ config, onNext }) {
             <polygon points="512,406 524,396 536,406" fill="#2A0B14" />
             <rect x="514" y="406" width="20" height="14" fill="#1E080F" />
 
+            {/* Center Village Cluster (visible on mobile portrait too) */}
+            <polygon points="636,402 652,389 668,402" fill="#2A0B14" />
+            <rect x="638" y="402" width="28" height="16" fill="#1E080F" />
+            <polygon points="688,396 702,384 716,396" fill="#2A0B14" />
+            <rect x="690" y="396" width="24" height="18" fill="#1E080F" />
+            <polygon points="736,404 750,392 764,404" fill="#2A0B14" />
+            <rect x="738" y="404" width="24" height="16" fill="#1E080F" />
+            <polygon points="778,398 792,386 806,398" fill="#2A0B14" />
+            <rect x="780" y="398" width="24" height="16" fill="#1E080F" />
+
             {/* Right Village Cluster */}
             <polygon points="866,408 880,396 894,408" fill="#2A0B14" />
             <rect x="868" y="408" width="24" height="14" fill="#1E080F" />
@@ -208,6 +223,10 @@ export default function PahadiSoulScene({ config, onNext }) {
             { x: 138, y: 440, s: 1.2 },
             { x: 192, y: 448, s: 0.9 },
             { x: 245, y: 444, s: 1.05 },
+            { x: 565, y: 448, s: 0.92 },
+            { x: 602, y: 454, s: 0.78 },
+            { x: 832, y: 452, s: 0.84 },
+            { x: 868, y: 446, s: 0.96 },
             { x: 1120, y: 440, s: 1.15 },
             { x: 1175, y: 448, s: 0.92 },
             { x: 1230, y: 438, s: 1.25 },
@@ -241,11 +260,11 @@ export default function PahadiSoulScene({ config, onNext }) {
           Chapter IV • The Pahadi Soul
         </span>
 
-        <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#FFF0E5] text-glow-cream leading-tight">
+        <h2 className="font-serif text-[26px] sm:text-5xl font-semibold text-[#FFF0E5] text-glow-cream leading-tight">
           {title}
         </h2>
 
-        <p className="mt-4 font-serif text-lg sm:text-2xl italic text-[#FFF0E5]/90 leading-relaxed">
+        <p className="mt-3 sm:mt-4 font-serif text-base sm:text-2xl italic text-[#FFF0E5]/90 leading-relaxed">
           “{text}”
         </p>
 

@@ -58,12 +58,12 @@ export default function SecretLetterScene({ config, onNext }) {
                 Chapter VII • The Secret Letter
               </span>
 
-              <h2 className="max-w-xl font-serif text-3xl sm:text-4xl font-semibold italic text-[#FFF0E5] text-glow-cream leading-snug">
+              <h2 className="max-w-xl font-serif text-2xl sm:text-4xl font-semibold italic text-[#FFF0E5] text-glow-cream leading-snug">
                 “{letterData.prompt}”
               </h2>
 
               {/* Elegant Blood-Red Envelope with Golden Wax Seal */}
-              <div className="relative mt-10 mb-8 w-full max-w-[350px] sm:max-w-[390px]">
+              <div className="relative mt-8 mb-7 sm:mt-10 sm:mb-8 w-full max-w-[295px] sm:max-w-[390px]">
                 <motion.div
                   whileHover={stage === 'sealed' ? { y: -6, scale: 1.015 } : {}}
                   onClick={handleOpenEnvelope}
@@ -170,7 +170,7 @@ export default function SecretLetterScene({ config, onNext }) {
                 </span>
               </div>
 
-              <div className="relative z-10 space-y-4 font-hand text-2xl sm:text-[27px] leading-relaxed text-[#2C0913]">
+              <div className="relative z-10 space-y-3.5 sm:space-y-4 font-hand text-xl sm:text-[27px] leading-relaxed text-[#2C0913]">
                 <motion.p
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}

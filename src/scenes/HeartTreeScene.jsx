@@ -254,12 +254,12 @@ export default function HeartTreeScene({ config, onNext }) {
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9 }}
-          className="relative flex flex-col items-center w-full max-w-[440px]"
+          className="relative flex flex-col items-center w-full max-w-[310px] sm:max-w-[440px]"
         >
           <canvas
             ref={canvasRef}
             onClick={handleCanvasTap}
-            className="h-auto w-full max-w-[440px] cursor-pointer drop-shadow-[0_0_28px_rgba(139,0,0,0.45)]"
+            className="h-auto w-full max-w-[310px] sm:max-w-[440px] cursor-pointer drop-shadow-[0_0_28px_rgba(139,0,0,0.45)]"
             style={{ aspectRatio: '460 / 430' }}
           />
           <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#D98A9B]/80">

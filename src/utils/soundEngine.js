@@ -17,6 +17,7 @@ class SoundEngine {
     this.audioEl = null;
     this.customUrl = '';
     this.volume = 0.42;
+    this.playPending = false;
     this.listeners = new Set();
   }
 
@@ -62,6 +63,19 @@ class SoundEngine {
       this.audioEl.pause();
       this.audioEl = null;
       this.isMusicPlaying = false;
+      this.playPending = false;
+    }
+    if (this.customUrl && !this.audioEl && typeof window !== 'undefined') {
+      this.audioEl = new Audio(this.customUrl);
+      this.audioEl.loop = true;
+      this.audioEl.preload = 'auto';
+      this.audioEl.volume = this.isMusicMuted ? 0 : this.volume;
+      this.audioEl.addEventListener('error', () => {
+        this.playPending = false;
+        this.isMusicPlaying = false;
+        this.notify();
+        this.startAmbientSynth();
+      });
     }
     if (this.musicGain && this.ctx) {
       this.musicGain.gain.setTargetAtTime(
@@ -81,49 +95,48 @@ class SoundEngine {
     if (this.customUrl) {
       try {
         if (!this.audioEl) {
-          this.audioEl = new Audio(this.customUrl);
-          this.audioEl.loop = true;
-          this.audioEl.preload = 'auto';
-          this.audioEl.volume = this.volume;
-          this.audioEl.addEventListener('error', () => {
-            this.isMusicPlaying = false;
-            this.notify();
-            this.startAmbientSynth();
-          });
+          this.configureMusic({ customTrackUrl: this.customUrl, defaultVolume: this.volume });
         }
-        if (!this.audioEl.paused) {
+        if (this.audioEl && !this.audioEl.paused) {
           this.isMusicPlaying = true;
           this.notify();
           return;
         }
+        if (this.playPending || !this.audioEl) return;
+
         this.audioEl.volume = this.volume;
+        this.playPending = true;
         const playPromise = this.audioEl.play();
         if (playPromise && typeof playPromise.then === 'function') {
           playPromise
             .then(() => {
+              this.playPending = false;
               this.isMusicPlaying = true;
               this.notify();
             })
             .catch((err) => {
-              if (err && err.name === 'NotAllowedError') {
-                // Browser blocked autoplay before user gesture; allow retry on next click
+              this.playPending = false;
+              if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
                 this.isMusicPlaying = false;
                 this.notify();
                 return;
               }
-              this.isMusicPlaying = true;
-              this.notify();
-              this.startAmbientSynth();
+              if (this.audioEl?.error) {
+                this.isMusicPlaying = true;
+                this.notify();
+                this.startAmbientSynth();
+              }
             });
         } else {
+          this.playPending = false;
           this.isMusicPlaying = true;
           this.notify();
         }
         return;
       } catch {
-        this.isMusicPlaying = true;
+        this.playPending = false;
+        this.isMusicPlaying = false;
         this.notify();
-        this.startAmbientSynth();
         return;
       }
     }

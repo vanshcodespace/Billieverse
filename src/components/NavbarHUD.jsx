@@ -26,7 +26,7 @@ export default function NavbarHUD({
   // Keep Opening screen ultra-minimal until user enters
   if (currentIndex === 0) {
     return (
-      <div className="fixed top-4 right-4 z-50">
+      <div className="fixed top-[max(1rem,env(safe-area-inset-top))] right-4 z-50">
         <button
           data-music-toggle="true"
           onClick={onToggleMusic}
@@ -46,17 +46,17 @@ export default function NavbarHUD({
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-3 py-3 sm:px-6 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between gap-2 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 sm:px-6 pointer-events-none">
         {/* Left badge */}
         <button
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="pointer-events-auto flex items-center gap-2 rounded-full border border-[#D98A9B]/25 bg-[#100609]/75 px-3.5 py-2 text-xs font-medium text-[#FFF0E5] shadow-lg backdrop-blur-md transition hover:border-[#C21836]/70"
+          className="pointer-events-auto flex max-w-[74vw] items-center gap-1.5 sm:gap-2 rounded-full border border-[#D98A9B]/25 bg-[#100609]/75 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-medium text-[#FFF0E5] shadow-lg backdrop-blur-md transition hover:border-[#C21836]/70 cursor-pointer"
         >
-          <Sparkles className="h-3.5 w-3.5 text-[#C21836]" />
-          <span className="font-serif text-sm tracking-wide">{nickname}verse</span>
-          <span className="text-[#D98A9B]/70">•</span>
-          <span className="text-[#D98A9B]">{SCENE_LIST[currentIndex]?.label}</span>
-          <Compass className="ml-0.5 h-3.5 w-3.5 text-[#D98A9B]/80" />
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#C21836]" />
+          <span className="font-serif text-sm tracking-wide shrink-0">{nickname}verse</span>
+          <span className="text-[#D98A9B]/70 shrink-0">•</span>
+          <span className="truncate text-[#D98A9B]">{SCENE_LIST[currentIndex]?.label}</span>
+          <Compass className="ml-0.5 h-3.5 w-3.5 shrink-0 text-[#D98A9B]/80" />
         </button>
 
         {/* Center progress dots (desktop) */}

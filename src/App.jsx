@@ -125,20 +125,23 @@ export default function App() {
     }
   };
 
-  // Start music automatically on the very first tap/key anywhere (including Opening screen)
+  // Start music automatically on the very first trusted gesture anywhere (click/tap/key)
   useEffect(() => {
     if (isMusicMuted || isMusicPlaying) return undefined;
     const resumeOnGesture = (e) => {
       if (e.target?.closest?.('[data-music-toggle="true"]')) return;
       if (!isMusicMuted) {
+        soundEngine.ensureContext();
         soundEngine.startMusic();
       }
     };
-    window.addEventListener('pointerdown', resumeOnGesture);
-    window.addEventListener('keydown', resumeOnGesture);
+    window.addEventListener('click', resumeOnGesture, { capture: true });
+    window.addEventListener('touchend', resumeOnGesture, { capture: true, passive: true });
+    window.addEventListener('keydown', resumeOnGesture, { capture: true });
     return () => {
-      window.removeEventListener('pointerdown', resumeOnGesture);
-      window.removeEventListener('keydown', resumeOnGesture);
+      window.removeEventListener('click', resumeOnGesture, { capture: true });
+      window.removeEventListener('touchend', resumeOnGesture, { capture: true });
+      window.removeEventListener('keydown', resumeOnGesture, { capture: true });
     };
   }, [isMusicMuted, isMusicPlaying]);
 
